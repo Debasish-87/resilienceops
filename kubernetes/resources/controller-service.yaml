@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: resilience-controller
+  namespace: sre-platform
+  labels:
+    app: resilience-controller
+spec:
+  type: ClusterIP
+  selector:
+    app: resilience-controller
+  ports:
+    - name: metrics
+      port: 8000
+      targetPort: metrics
+      protocol: TCP

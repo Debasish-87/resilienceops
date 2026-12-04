@@ -1,0 +1,2 @@
+kubernetes>=30,<35
+prometheus-client>=0.21,<1

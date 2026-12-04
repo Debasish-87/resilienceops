@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-04T05:46:25.760655+00:00",
+  "prometheus_url": "http://127.0.0.1:9090",
+  "metrics": {
+    "frontend_desired_replicas": 2.0,
+    "frontend_available_replicas": 2.0,
+    "frontend_cpu_cores": null,
+    "frontend_memory_bytes": null,
+    "frontend_container_restarts": 0.0,
+    "controller_incidents_total": 2.0,
+    "controller_recoveries_total": 2.0,
+    "controller_recovery_timeouts_total": 0.0,
+    "controller_active_incidents": 0.0,
+    "controller_remediation_attempts_total": 0.0,
+    "controller_eviction_requests_total": 0.0,
+    "controller_eviction_rejections_total": 0.0,
+    "controller_recovery_verifications_total": 2.0,
+    "controller_recovery_verification_failures_total": 0.0,
+    "controller_recovery_duration_sum": 22.788301,
+    "controller_recovery_duration_count": 2.0
+  },
+  "errors": {}
+}

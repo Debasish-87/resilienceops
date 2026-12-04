@@ -1,0 +1,15 @@
+Metric,Baseline,Full Load + Chaos,Full Recovery
+Total requests,1349,1406,1399
+Throughput,7.48 req/s,7.80 req/s,7.73 req/s
+Average latency,83.50 ms,37.66 ms,44.68 ms
+p95 latency,295.19 ms,111.33 ms,133.97 ms
+p99 latency,1186.11 ms,346.41 ms,526.02 ms
+HTTP failure rate,0.0000%,0.0000%,0.0000%
+Check pass rate,100.00%,100.00%,100.00%
+Maximum VUs,15,15,15
+Available replicas after,2,2,2
+CPU cores after,0.08279,0.08456,0.07593
+Memory bytes after,32305152,38813696,19660800
+Container restarts delta,0,N/A (Pod replacement/reset),0
+Pod recovery duration,N/A,12.605 s,Verified before load
+Phase result,PASS,PASS,PASS

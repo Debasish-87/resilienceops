@@ -1,0 +1,60 @@
+# Terraform working directory
+**/.terraform/*
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform plans
+*.tfplan
+*.plan
+
+# Variable files and secrets
+*.tfvars
+*.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Sensitive key files
+*.pem
+*.key
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Local logs and temporary output
+*.log
+*.tmp
+
+# Terraform historical backups
+**/.backup/
+
+# Local Terraform state backups
+artifacts/terraform-state-backups/
+
+# Large benchmark archives (publish selected reports instead)
+artifacts/benchmarks/*.zip

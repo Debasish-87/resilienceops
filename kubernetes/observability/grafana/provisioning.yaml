@@ -1,0 +1,64 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-provisioning
+  namespace: sre-observability
+data:
+  datasource.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        access: proxy
+        url: http://prometheus.sre-observability.svc.cluster.local:9090
+        isDefault: true
+
+  dashboard-provider.yaml: |
+    apiVersion: 1
+    providers:
+      - name: ResilienceOps
+        orgId: 1
+        folder: ResilienceOps
+        type: file
+        disableDeletion: true
+        options:
+          path: /etc/grafana/provisioning/dashboards
+
+  resilienceops.json: |
+    {
+      "title": "ResilienceOps - Kubernetes Overview",
+      "uid": "resilienceops-k8s",
+      "schemaVersion": 39,
+      "refresh": "15s",
+      "time": {"from": "now-1h", "to": "now"},
+      "panels": [
+        {
+          "id": 1,
+          "title": "Prometheus Targets Up",
+          "type": "stat",
+          "gridPos": {"h": 5, "w": 8, "x": 0, "y": 0},
+          "targets": [{"expr": "up", "legendFormat": "{{job}}"}]
+        },
+        {
+          "id": 2,
+          "title": "Available Kubernetes Deployments",
+          "type": "timeseries",
+          "gridPos": {"h": 8, "w": 12, "x": 8, "y": 0},
+          "targets": [{"expr": "kube_deployment_status_replicas_available", "legendFormat": "{{namespace}} / {{deployment}}"}]
+        },
+        {
+          "id": 3,
+          "title": "Desired Deployment Replicas",
+          "type": "timeseries",
+          "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+          "targets": [{"expr": "kube_deployment_spec_replicas", "legendFormat": "{{namespace}} / {{deployment}}"}]
+        },
+        {
+          "id": 4,
+          "title": "Pods by Phase",
+          "type": "timeseries",
+          "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+          "targets": [{"expr": "sum by (namespace, phase) (kube_pod_status_phase)", "legendFormat": "{{namespace}} / {{phase}}"}]
+        }
+      ]
+    }

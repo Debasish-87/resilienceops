@@ -1,0 +1,338 @@
+{
+  "created_at": "2026-12-04T05:54:34.642863+00:00",
+  "scenario": {
+    "baseline": "Full load without chaos",
+    "chaos": "Full load with controlled frontend Pod deletion",
+    "recovery": "Full load after Kubernetes self-healing"
+  },
+  "recovery_metadata": {
+    "injected_pod": "frontend-6949654b5-dqmw6",
+    "recovery_status": "PASS",
+    "recovery_time_seconds": 12.953,
+    "http_status_after_recovery": "200",
+    "desired_replicas": 2,
+    "recovered_ready_replicas": 2,
+    "auto_remediate": false,
+    "recovery_method": "Kubernetes self-healing; controller observe-only"
+  },
+  "phase_exit_statuses": {
+    "Baseline": 0,
+    "Load + Chaos": 0,
+    "Full Recovery": 0
+  },
+  "benchmark_pass": true,
+  "overall_pass": true,
+  "phases": {
+    "Baseline": {
+      "benchmark": {
+        "created_at": "2026-12-04T05:46:46.622535+00:00",
+        "target_url": "http://127.0.0.1:8080",
+        "profile": "frontend-load",
+        "environment": "arn:aws:eks:ap-southeast-2:058197033046:cluster/resilienceops-dev",
+        "notes": "baseline",
+        "prometheus_before": "2026-12-04T05:43:02.914206+00:00",
+        "prometheus_after": "2026-12-04T05:46:25.760655+00:00"
+      },
+      "k6": {
+        "requests_total": 989,
+        "requests_per_second": 5.476046172428411,
+        "failed_request_rate": 0,
+        "latency_avg_ms": 481.3724862628922,
+        "latency_min_ms": 393.077842,
+        "latency_median_ms": 413.601036,
+        "latency_p90_ms": 654.2473812000001,
+        "latency_p95_ms": 854.7457493999993,
+        "latency_p99_ms": 1350.9333785200004,
+        "latency_max_ms": 2103.090965,
+        "checks_pass_rate": 1,
+        "max_virtual_users": 15
+      },
+      "prometheus": {
+        "frontend_desired_replicas_before": 2.0,
+        "frontend_desired_replicas_after": 2.0,
+        "frontend_available_replicas_before": 2.0,
+        "frontend_available_replicas_after": 2.0,
+        "frontend_cpu_cores_before": null,
+        "frontend_cpu_cores_after": null,
+        "frontend_memory_bytes_before": null,
+        "frontend_memory_bytes_after": null,
+        "frontend_container_restarts_before": 0.0,
+        "frontend_container_restarts_after": 0.0,
+        "controller_incidents_total_before": 2.0,
+        "controller_incidents_total_after": 2.0,
+        "controller_recoveries_total_before": 2.0,
+        "controller_recoveries_total_after": 2.0,
+        "controller_recovery_timeouts_total_before": 0.0,
+        "controller_recovery_timeouts_total_after": 0.0,
+        "controller_active_incidents_before": 0.0,
+        "controller_active_incidents_after": 0.0,
+        "controller_remediation_attempts_total_before": 0.0,
+        "controller_remediation_attempts_total_after": 0.0,
+        "controller_eviction_requests_total_before": 0.0,
+        "controller_eviction_requests_total_after": 0.0,
+        "controller_eviction_rejections_total_before": 0.0,
+        "controller_eviction_rejections_total_after": 0.0,
+        "controller_recovery_verifications_total_before": 2.0,
+        "controller_recovery_verifications_total_after": 2.0,
+        "controller_recovery_verification_failures_total_before": 0.0,
+        "controller_recovery_verification_failures_total_after": 0.0,
+        "controller_recovery_duration_sum_before": 22.788301,
+        "controller_recovery_duration_sum_after": 22.788301,
+        "controller_recovery_duration_count_before": 2.0,
+        "controller_recovery_duration_count_after": 2.0,
+        "frontend_container_restarts_delta": 0.0,
+        "controller_incidents_total_delta": 0.0,
+        "controller_recoveries_total_delta": 0.0,
+        "controller_recovery_timeouts_total_delta": 0.0,
+        "controller_remediation_attempts_total_delta": 0.0,
+        "controller_eviction_requests_total_delta": 0.0,
+        "controller_eviction_rejections_total_delta": 0.0,
+        "controller_recovery_verifications_total_delta": 0.0,
+        "controller_recovery_verification_failures_total_delta": 0.0,
+        "controller_recovery_duration_sum_delta": 0.0,
+        "controller_recovery_duration_count_delta": 0.0,
+        "controller_recovery_avg_seconds_during_run": null
+      },
+      "collection_errors": {
+        "before": {},
+        "after": {}
+      }
+    },
+    "Load + Chaos": {
+      "benchmark": {
+        "created_at": "2026-12-04T05:50:31.446256+00:00",
+        "target_url": "http://127.0.0.1:8080",
+        "profile": "frontend-load",
+        "environment": "arn:aws:eks:ap-southeast-2:058197033046:cluster/resilienceops-dev",
+        "notes": "Full load with controlled frontend Pod deletion",
+        "prometheus_before": "2026-12-04T05:46:49.198617+00:00",
+        "prometheus_after": "2026-12-04T05:50:11.408239+00:00"
+      },
+      "k6": {
+        "requests_total": 926,
+        "requests_per_second": 5.1195156574412755,
+        "failed_request_rate": 0,
+        "latency_avg_ms": 581.6532182289421,
+        "latency_min_ms": 392.790062,
+        "latency_median_ms": 431.0475825,
+        "latency_p90_ms": 1080.2518195,
+        "latency_p95_ms": 1456.09205525,
+        "latency_p99_ms": 2336.2928445,
+        "latency_max_ms": 2796.346938,
+        "checks_pass_rate": 1,
+        "max_virtual_users": 15
+      },
+      "prometheus": {
+        "frontend_desired_replicas_before": 2.0,
+        "frontend_desired_replicas_after": 2.0,
+        "frontend_available_replicas_before": 2.0,
+        "frontend_available_replicas_after": 2.0,
+        "frontend_cpu_cores_before": null,
+        "frontend_cpu_cores_after": null,
+        "frontend_memory_bytes_before": null,
+        "frontend_memory_bytes_after": null,
+        "frontend_container_restarts_before": 0.0,
+        "frontend_container_restarts_after": 0.0,
+        "controller_incidents_total_before": 2.0,
+        "controller_incidents_total_after": 3.0,
+        "controller_recoveries_total_before": 2.0,
+        "controller_recoveries_total_after": 3.0,
+        "controller_recovery_timeouts_total_before": 0.0,
+        "controller_recovery_timeouts_total_after": 0.0,
+        "controller_active_incidents_before": 0.0,
+        "controller_active_incidents_after": 0.0,
+        "controller_remediation_attempts_total_before": 0.0,
+        "controller_remediation_attempts_total_after": 0.0,
+        "controller_eviction_requests_total_before": 0.0,
+        "controller_eviction_requests_total_after": 0.0,
+        "controller_eviction_rejections_total_before": 0.0,
+        "controller_eviction_rejections_total_after": 0.0,
+        "controller_recovery_verifications_total_before": 2.0,
+        "controller_recovery_verifications_total_after": 3.0,
+        "controller_recovery_verification_failures_total_before": 0.0,
+        "controller_recovery_verification_failures_total_after": 0.0,
+        "controller_recovery_duration_sum_before": 22.788301,
+        "controller_recovery_duration_sum_after": 34.28814,
+        "controller_recovery_duration_count_before": 2.0,
+        "controller_recovery_duration_count_after": 3.0,
+        "frontend_container_restarts_delta": 0.0,
+        "controller_incidents_total_delta": 1.0,
+        "controller_recoveries_total_delta": 1.0,
+        "controller_recovery_timeouts_total_delta": 0.0,
+        "controller_remediation_attempts_total_delta": 0.0,
+        "controller_eviction_requests_total_delta": 0.0,
+        "controller_eviction_rejections_total_delta": 0.0,
+        "controller_recovery_verifications_total_delta": 1.0,
+        "controller_recovery_verification_failures_total_delta": 0.0,
+        "controller_recovery_duration_sum_delta": 11.499838999999998,
+        "controller_recovery_duration_count_delta": 1.0,
+        "controller_recovery_avg_seconds_during_run": 11.499838999999998
+      },
+      "collection_errors": {
+        "before": {},
+        "after": {}
+      }
+    },
+    "Full Recovery": {
+      "benchmark": {
+        "created_at": "2026-12-04T05:54:16.530959+00:00",
+        "target_url": "http://127.0.0.1:8080",
+        "profile": "frontend-load",
+        "environment": "arn:aws:eks:ap-southeast-2:058197033046:cluster/resilienceops-dev",
+        "notes": "recovery",
+        "prometheus_before": "2026-12-04T05:50:35.338735+00:00",
+        "prometheus_after": "2026-12-04T05:53:56.862647+00:00"
+      },
+      "k6": {
+        "requests_total": 995,
+        "requests_per_second": 5.509153473465003,
+        "failed_request_rate": 0,
+        "latency_avg_ms": 472.879937269347,
+        "latency_min_ms": 393.266672,
+        "latency_median_ms": 423.001467,
+        "latency_p90_ms": 474.4830666,
+        "latency_p95_ms": 878.8143492,
+        "latency_p99_ms": 1448.4702760799923,
+        "latency_max_ms": 2489.20044,
+        "checks_pass_rate": 1,
+        "max_virtual_users": 15
+      },
+      "prometheus": {
+        "frontend_desired_replicas_before": 2.0,
+        "frontend_desired_replicas_after": 2.0,
+        "frontend_available_replicas_before": 2.0,
+        "frontend_available_replicas_after": 2.0,
+        "frontend_cpu_cores_before": null,
+        "frontend_cpu_cores_after": null,
+        "frontend_memory_bytes_before": null,
+        "frontend_memory_bytes_after": null,
+        "frontend_container_restarts_before": 0.0,
+        "frontend_container_restarts_after": 0.0,
+        "controller_incidents_total_before": 3.0,
+        "controller_incidents_total_after": 3.0,
+        "controller_recoveries_total_before": 3.0,
+        "controller_recoveries_total_after": 3.0,
+        "controller_recovery_timeouts_total_before": 0.0,
+        "controller_recovery_timeouts_total_after": 0.0,
+        "controller_active_incidents_before": 0.0,
+        "controller_active_incidents_after": 0.0,
+        "controller_remediation_attempts_total_before": 0.0,
+        "controller_remediation_attempts_total_after": 0.0,
+        "controller_eviction_requests_total_before": 0.0,
+        "controller_eviction_requests_total_after": 0.0,
+        "controller_eviction_rejections_total_before": 0.0,
+        "controller_eviction_rejections_total_after": 0.0,
+        "controller_recovery_verifications_total_before": 3.0,
+        "controller_recovery_verifications_total_after": 3.0,
+        "controller_recovery_verification_failures_total_before": 0.0,
+        "controller_recovery_verification_failures_total_after": 0.0,
+        "controller_recovery_duration_sum_before": 34.28814,
+        "controller_recovery_duration_sum_after": 34.28814,
+        "controller_recovery_duration_count_before": 3.0,
+        "controller_recovery_duration_count_after": 3.0,
+        "frontend_container_restarts_delta": 0.0,
+        "controller_incidents_total_delta": 0.0,
+        "controller_recoveries_total_delta": 0.0,
+        "controller_recovery_timeouts_total_delta": 0.0,
+        "controller_remediation_attempts_total_delta": 0.0,
+        "controller_eviction_requests_total_delta": 0.0,
+        "controller_eviction_rejections_total_delta": 0.0,
+        "controller_recovery_verifications_total_delta": 0.0,
+        "controller_recovery_verification_failures_total_delta": 0.0,
+        "controller_recovery_duration_sum_delta": 0.0,
+        "controller_recovery_duration_count_delta": 0.0,
+        "controller_recovery_avg_seconds_during_run": null
+      },
+      "collection_errors": {
+        "before": {},
+        "after": {}
+      }
+    }
+  },
+  "comparison_rows": [
+    [
+      "Total requests",
+      "989",
+      "926",
+      "995"
+    ],
+    [
+      "Throughput",
+      "5.48 req/s",
+      "5.12 req/s",
+      "5.51 req/s"
+    ],
+    [
+      "Average latency",
+      "481.37 ms",
+      "581.65 ms",
+      "472.88 ms"
+    ],
+    [
+      "p95 latency",
+      "854.75 ms",
+      "1456.09 ms",
+      "878.81 ms"
+    ],
+    [
+      "p99 latency",
+      "1350.93 ms",
+      "2336.29 ms",
+      "1448.47 ms"
+    ],
+    [
+      "HTTP failure rate",
+      "0.0000%",
+      "0.0000%",
+      "0.0000%"
+    ],
+    [
+      "Check pass rate",
+      "100.00%",
+      "100.00%",
+      "100.00%"
+    ],
+    [
+      "Maximum VUs",
+      "15",
+      "15",
+      "15"
+    ],
+    [
+      "Available replicas after",
+      "2",
+      "2",
+      "2"
+    ],
+    [
+      "CPU cores after",
+      "N/A",
+      "N/A",
+      "N/A"
+    ],
+    [
+      "Memory bytes after",
+      "N/A",
+      "N/A",
+      "N/A"
+    ],
+    [
+      "Container restarts delta",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "Pod recovery duration",
+      "N/A",
+      "12.953 s",
+      "Verified before load"
+    ],
+    [
+      "Phase result",
+      "PASS",
+      "PASS",
+      "PASS"
+    ]
+  ]
+}

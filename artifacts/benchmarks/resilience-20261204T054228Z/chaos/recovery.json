@@ -1,0 +1,10 @@
+{
+  "injected_pod": "frontend-6949654b5-dqmw6",
+  "recovery_status": "PASS",
+  "recovery_time_seconds": 12.953,
+  "http_status_after_recovery": "200",
+  "desired_replicas": 2,
+  "recovered_ready_replicas": 2,
+  "auto_remediate": false,
+  "recovery_method": "Kubernetes self-healing; controller observe-only"
+}

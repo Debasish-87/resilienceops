@@ -1,0 +1,13 @@
+NAME                                     READY   STATUS    RESTARTS   AGE   IP             NODE                                              NOMINATED NODE   READINESS GATES
+adservice-56f8c8894d-82k2p               1/1     Running   0          44m   10.20.10.20    ip-10-20-10-174.ap-southeast-2.compute.internal   <none>           <none>
+cartservice-b6966f775-cnp2w              1/1     Running   0          44m   10.20.11.118   ip-10-20-11-117.ap-southeast-2.compute.internal   <none>           <none>
+checkoutservice-69c4d64494-gmcmw         1/1     Running   0          44m   10.20.10.95    ip-10-20-10-174.ap-southeast-2.compute.internal   <none>           <none>
+currencyservice-7cd5cd64bb-9g4cf         1/1     Running   0          44m   10.20.11.229   ip-10-20-11-117.ap-southeast-2.compute.internal   <none>           <none>
+emailservice-8fcf477f8-flfr7             1/1     Running   0          44m   10.20.10.86    ip-10-20-10-174.ap-southeast-2.compute.internal   <none>           <none>
+frontend-6949654b5-7rcp6                 1/1     Running   0          11m   10.20.10.206   ip-10-20-10-174.ap-southeast-2.compute.internal   <none>           <none>
+frontend-6949654b5-gg9pp                 1/1     Running   0          44m   10.20.11.51    ip-10-20-11-117.ap-southeast-2.compute.internal   <none>           <none>
+paymentservice-7dcbbf6d94-4tgf2          1/1     Running   0          44m   10.20.10.245   ip-10-20-10-174.ap-southeast-2.compute.internal   <none>           <none>
+productcatalogservice-694dcfc6cd-24dqf   1/1     Running   0          44m   10.20.11.124   ip-10-20-11-117.ap-southeast-2.compute.internal   <none>           <none>
+recommendationservice-5db8456dfd-l5r2b   1/1     Running   0          44m   10.20.10.192   ip-10-20-10-174.ap-southeast-2.compute.internal   <none>           <none>
+redis-cart-6fdc7894b7-jccdx              1/1     Running   0          44m   10.20.11.72    ip-10-20-11-117.ap-southeast-2.compute.internal   <none>           <none>
+shippingservice-86cb7d4fbd-k2z97         1/1     Running   0          44m   10.20.10.92    ip-10-20-10-174.ap-southeast-2.compute.internal   <none>           <none>

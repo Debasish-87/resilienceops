@@ -1,0 +1,5 @@
+endpoint: https://4A251878D35F64DD1CA13C53614DC2D6.gr7.ap-southeast-2.eks.amazonaws.com
+name: resilienceops-dev
+platformVersion: eks.9
+status: ACTIVE
+version: '1.37'

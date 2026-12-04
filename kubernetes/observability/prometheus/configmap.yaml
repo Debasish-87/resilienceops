@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: sre-observability
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+      evaluation_interval: 15s
+
+    rule_files:
+      - /etc/prometheus/alerts.yml
+
+    scrape_configs:
+      - job_name: prometheus
+        static_configs:
+          - targets: ["localhost:9090"]
+
+      - job_name: kube-state-metrics
+        static_configs:
+          - targets: ["kube-state-metrics.sre-observability.svc.cluster.local:8080"]
+
+      - job_name: resilienceops-controller
+        static_configs:
+          - targets: ["resilience-controller.sre-platform.svc.cluster.local:8000"]
+
+  alerts.yml: |
+    groups:
+      - name: resilienceops-alerts
+        rules:
+          - alert: DeploymentUnavailable
+            expr: |
+              kube_deployment_spec_replicas{namespace="online-boutique"}
+              >
+              kube_deployment_status_replicas_available{namespace="online-boutique"}
+            for: 2m
+            labels:
+              severity: critical
+            annotations:
+              summary: "Deployment has unavailable replicas"
+              description: "A deployment has fewer available replicas than desired."
+
+          - alert: PodCrashLooping
+            expr: |
+              increase(
+                kube_pod_container_status_restarts_total{namespace="online-boutique"}[5m]
+              ) > 3
+            for: 1m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Container is repeatedly restarting"
+              description: "A container has restarted more than three times in five minutes."
+
+          - alert: HPAAtMaximumReplicas
+            expr: |
+              kube_horizontalpodautoscaler_status_current_replicas
+              >=
+              kube_horizontalpodautoscaler_spec_max_replicas
+            for: 5m
+            labels:
+              severity: warning
+            annotations:
+              summary: "HPA has reached maximum replicas"
+              description: "An autoscaler has no remaining replica scaling headroom."

@@ -1,0 +1,43 @@
+[
+    {
+        "Id": "sha256:2072ea9eafa596532d9aee0cc0e0a50cfb0e7fb703981a46179af5f4f22c5ea4",
+        "RepoTags": [
+            "grafana/k6:1.5.0"
+        ],
+        "RepoDigests": [
+            "grafana/k6@sha256:2072ea9eafa596532d9aee0cc0e0a50cfb0e7fb703981a46179af5f4f22c5ea4"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-01-05T19:31:22.316104268Z",
+        "Config": {
+            "User": "12345",
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Entrypoint": [
+                "k6"
+            ],
+            "WorkingDir": "/home/k6"
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 35840937,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:256f393e029fa2063d8c93720da36a74a032bed3355a2bc3e313ad12f8bde9d1",
+                "sha256:e6bf80c67c3e01c8adab5dfc5e238023930b43047d6b18d9b888116a43e608fb",
+                "sha256:bb21c7aa8c981ca46d0dd6e3aafe87fa7e8bf880c20b4727f9d3e557c2b2b7ca",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-03T20:35:57.151742823Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:2072ea9eafa596532d9aee0cc0e0a50cfb0e7fb703981a46179af5f4f22c5ea4",
+            "size": 1609
+        }
+    }
+]

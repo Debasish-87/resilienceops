@@ -1,0 +1,51 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: online-boutique
+
+resources:
+  - base
+
+images:
+  - name: adservice
+    newName: 058197033046.dkr.ecr.ap-southeast-2.amazonaws.com/resilienceops-dev
+    newTag: adservice
+  - name: cartservice
+    newName: 058197033046.dkr.ecr.ap-southeast-2.amazonaws.com/resilienceops-dev
+    newTag: cartservice
+  - name: checkoutservice
+    newName: 058197033046.dkr.ecr.ap-southeast-2.amazonaws.com/resilienceops-dev
+    newTag: checkoutservice
+  - name: currencyservice
+    newName: 058197033046.dkr.ecr.ap-southeast-2.amazonaws.com/resilienceops-dev
+    newTag: currencyservice
+  - name: emailservice
+    newName: 058197033046.dkr.ecr.ap-southeast-2.amazonaws.com/resilienceops-dev
+    newTag: emailservice
+  - name: frontend
+    newName: 058197033046.dkr.ecr.ap-southeast-2.amazonaws.com/resilienceops-dev
+    newTag: frontend
+  - name: paymentservice
+    newName: 058197033046.dkr.ecr.ap-southeast-2.amazonaws.com/resilienceops-dev
+    newTag: paymentservice
+  - name: productcatalogservice
+    newName: 058197033046.dkr.ecr.ap-southeast-2.amazonaws.com/resilienceops-dev
+    newTag: productcatalogservice
+  - name: recommendationservice
+    newName: 058197033046.dkr.ecr.ap-southeast-2.amazonaws.com/resilienceops-dev
+    newTag: recommendationservice
+  - name: shippingservice
+    newName: 058197033046.dkr.ecr.ap-southeast-2.amazonaws.com/resilienceops-dev
+    newTag: shippingservice
+
+patches:
+  - target:
+      version: v1
+      kind: Service
+      name: frontend-external
+    patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: frontend-external

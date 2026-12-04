@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "canDelete": true,
+    "slug": "resilienceops-kubernetes-overview",
+    "url": "/d/resilienceops-k8s/resilienceops-kubernetes-overview",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2026-12-04T05:20:53Z",
+    "updated": "2026-12-04T05:20:53Z",
+    "updatedBy": "Anonymous",
+    "createdBy": "Anonymous",
+    "version": 1,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 1,
+    "folderUid": "bg688ogz4amf4f",
+    "folderTitle": "ResilienceOps",
+    "folderUrl": "/dashboards/f/bg688ogz4amf4f/resilienceops",
+    "provisioned": true,
+    "provisionedExternalId": "resilienceops.json",
+    "annotationsPermissions": {
+      "dashboard": {
+        "canAdd": true,
+        "canEdit": true,
+        "canDelete": true
+      },
+      "organization": {
+        "canAdd": true,
+        "canEdit": true,
+        "canDelete": true
+      }
+    }
+  },
+  "dashboard": {
+    "id": 2,
+    "panels": [
+      {
+        "gridPos": {
+          "h": 5,
+          "w": 8,
+          "x": 0,
+          "y": 0
+        },
+        "id": 1,
+        "targets": [
+          {
+            "expr": "up",
+            "legendFormat": "{{job}}"
+          }
+        ],
+        "title": "Prometheus Targets Up",
+        "type": "stat"
+      },
+      {
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 8,
+          "y": 0
+        },
+        "id": 2,
+        "targets": [
+          {
+            "expr": "kube_deployment_status_replicas_available",
+            "legendFormat": "{{namespace}} / {{deployment}}"
+          }
+        ],
+        "title": "Available Kubernetes Deployments",
+        "type": "timeseries"
+      },
+      {
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 8
+        },
+        "id": 3,
+        "targets": [
+          {
+            "expr": "kube_deployment_spec_replicas",
+            "legendFormat": "{{namespace}} / {{deployment}}"
+          }
+        ],
+        "title": "Desired Deployment Replicas",
+        "type": "timeseries"
+      },
+      {
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 8
+        },
+        "id": 4,
+        "targets": [
+          {
+            "expr": "sum by (namespace, phase) (kube_pod_status_phase)",
+            "legendFormat": "{{namespace}} / {{phase}}"
+          }
+        ],
+        "title": "Pods by Phase",
+        "type": "timeseries"
+      }
+    ],
+    "refresh": "15s",
+    "schemaVersion": 39,
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "title": "ResilienceOps - Kubernetes Overview",
+    "uid": "resilienceops-k8s",
+    "version": 1
+  }
+}

@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: resilience-controller
+  namespace: sre-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: resilience-controller
+  template:
+    metadata:
+      labels:
+        app: resilience-controller
+    spec:
+      serviceAccountName: resilience-controller
+      automountServiceAccountToken: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: controller
+          image: 058197033046.dkr.ecr.ap-southeast-2.amazonaws.com/resilienceops-dev:controller
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: TARGET_NAMESPACE
+              value: online-boutique
+            - name: TARGET_DEPLOYMENT
+              value: frontend
+            - name: WATCH_TIMEOUT_SECONDS
+              value: "5"
+            - name: RECOVERY_TIMEOUT_SECONDS
+              value: "120"
+            - name: AUTO_REMEDIATE
+              value: "false"
+            - name: HTTP_HEALTH_CHECK_ENABLED
+              value: "true"
+            - name: FRONTEND_HEALTH_URL
+              value: http://frontend.online-boutique.svc.cluster.local/_healthz
+            - name: HTTP_HEALTH_TIMEOUT_SECONDS
+              value: "3"
+            - name: METRICS_PORT
+              value: "8000"
+          ports:
+            - name: metrics
+              containerPort: 8000
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]

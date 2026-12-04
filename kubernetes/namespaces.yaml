@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: online-boutique
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sre-observability
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sre-platform

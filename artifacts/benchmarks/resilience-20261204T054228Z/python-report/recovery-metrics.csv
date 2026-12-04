@@ -1,0 +1,15 @@
+Recovery metric,Observed value
+Injected Pod,frontend-6949654b5-dqmw6
+Recovery status,PASS
+Recovery duration,12.953 seconds
+HTTP status after recovery,200
+Desired replicas,2
+Recovered Ready replicas,2
+Controller incidents delta,1.0
+Controller recoveries delta,1.0
+Recovery verifications delta,1.0
+Verification failures delta,0.0
+Remediation attempts delta,0.0
+Controller recovery metric,11.500 seconds
+Auto remediation enabled,False
+Recovery method,Kubernetes self-healing; controller observe-only
